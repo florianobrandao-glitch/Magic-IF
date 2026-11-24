@@ -6,13 +6,28 @@
 <title>Magic If</title>
 </head>
 <body>
+
     <header>
-<h1>MAGIC IF</h1>
-<nav>
-<a href="#jogo">Jogar</a>
-<a href="#comoJogar">Como jogar</a>
-<a href="#creditos">Créditos</a>
-</nav>
+        <h1>MAGIC IF</h1>
+        <nav>
+            <a href="#jogo">Jogar</a>
+            <a href="#comoJogar">Como jogar</a>
+            <a href="#creditos">Créditos</a>
+        </nav>
+
+        <div class="conteudo" id="jogo">
+            <div class="instrucoes">
+                <h1>Bem-vindo ao Magic If</h1>
+                <p>Acerte as teclas no momento certo e tente conseguir a maior
+                pontuação.</p>
+                <p>Não deixe nenhuma tecla passar da linha rosa!</p>
+            </div>
+
+            <div>
+                <h3>Pontos: <span id="pontos">0</span></h3>
+                <canvas id="canvas" width="400" height="750"></canvas>
+            </div>
+        </div>
 </header>
 </body>
 </html>
