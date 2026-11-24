@@ -26,8 +26,18 @@
             <div>
                 <h3>Pontos: <span id="pontos">0</span></h3>
                 <canvas id="canvas" width="400" height="750"></canvas>
+                
             </div>
         </div>
+        <script>
+            const canvas = document.getElementById("canvas");
+            const ctx = canvas.getContext("2d");
+                let perdeu = false;
+                let iniciou = false;
+                let pontos = 0;
+                let vidas = 3;
+                let velocidade = 5;
+        </script>
 </header>
 </body>
 </html>
