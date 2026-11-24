@@ -1,0 +1,15 @@
+body {
+margin: 0;
+background-color: #160d24;
+color: white;
+font-family: Arial;
+text-align: center;
+}
+header {
+padding: 20px;
+background-color: #211333;
+}
+h1 {
+color: #d69cff;
+margin: 0;
+}
