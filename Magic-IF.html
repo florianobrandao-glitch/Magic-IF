@@ -29,15 +29,26 @@
                 
             </div>
         </div>
+</header>
         <script>
             const canvas = document.getElementById("canvas");
             const ctx = canvas.getContext("2d");
-                let perdeu = false;
-                let iniciou = false;
-                let pontos = 0;
-                let vidas = 3;
-                let velocidade = 5;
+            
+            let perdeu = false;
+            let iniciou = false;
+            let pontos = 0;
+            let vidas = 3;
+            let velocidade = 5;
+            let teclas = [
+                {x: 10, y: -150, coluna: 0},
+                {x: 140, y: -350, coluna: 1},
+                {x: 270, y: -550, coluna: 2}
+                ];
+                
+            function sortearColuna() {
+            return Math.floor(Math.random() * 3);
+            }
+
         </script>
-</header>
 </body>
 </html>
