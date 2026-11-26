@@ -52,6 +52,14 @@
             const linha = 620;
             const meta = 100;
 
+            document.addEventListener("keydown", function(event) {
+                if (["ArrowLeft", "ArrowDown", "ArrowRight", "Enter"].includes(event.key)) {
+                    event.preventDefault();
+                }
+
+                if (event.repeat) return;
+                });
+
         </script>
 </body>
 </html>
