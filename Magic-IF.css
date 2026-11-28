@@ -13,3 +13,45 @@ h1 {
 color: #d69cff;
 margin: 0;
 }
+
+nav {
+        margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.conteudo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 30px;
+    flex-wrap: wrap;
+    }
+
+    canvas {
+        background-color: #211333;
+        border: 3px solid #9b70c9;
+    }
+
+    .instrucoes {
+        max-width: 300px;
+        text-align: left;
+        line-height: 1.7;
+    }
+
+    section {
+        padding: 25px;
+        margin: 20px;
+        background-color: #211333;
+        border-radius: 10px;
+    }
+
+    footer {
+        padding: 20px;
+        color: #bba9cb;
+    }
