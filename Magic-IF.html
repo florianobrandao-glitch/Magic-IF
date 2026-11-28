@@ -14,43 +14,168 @@
             <a href="#comoJogar">Como jogar</a>
             <a href="#creditos">Créditos</a>
         </nav>
+    </header>
 
         <div class="conteudo" id="jogo">
             <div class="instrucoes">
                 <h1>Bem-vindo ao Magic If</h1>
-                <p>Acerte as teclas no momento certo e tente conseguir a maior
-                pontuação.</p>
+                <p>Acerte as teclas no momento certo e tente conseguir a maior pontuação.</p>
                 <p>Não deixe nenhuma tecla passar da linha rosa!</p>
+
+                <p>← Esquerda</p>
+                <p>↓ Meio</p>
+                <p>→ Direita</p>
+
             </div>
 
             <div>
                 <h3>Pontos: <span id="pontos">0</span></h3>
                 <canvas id="canvas" width="400" height="750"></canvas>
-                
             </div>
+
         </div>
-</header>
+
+        <section id="comoJogar">
+            <h2>Como jogar</h2>
+            <p>1. Aperte ENTER para começar.</p>
+             <p>2. Use as três setas do teclado para acertar as teclas.</p>
+            <p>3. A cada 10 pontos, a velocidade aumenta.</p>
+            <p>4. Se uma tecla passar completamente da linha rosa, você perde.</p>
+            <p>5. Alcance 100 pontos para ganhar!</p>
+        </section>
+
+        <section id="creditos">
+             <h2>Grupo:</h2>
+            <p>Ana Beatriz da Silva Melo Oliveira: Programadora de Lógica e Física..</p>
+            <p>Alanys Borges: Game Designer e Artista Digital..</p>
+            <p>José Otávio Floriano Brandão: Programador de Estado e Interface..</p>
+        </section>
+
+
         <script>
             const canvas = document.getElementById("canvas");
             const ctx = canvas.getContext("2d");
+            const vidasHTML = document.getElementById("vidas");
             
-            let perdeu = false;
-            let iniciou = false;
-            let pontos = 0;
-            let vidas = 3;
-            let velocidade = 5;
             let teclas = [
                 {x: 10, y: -150, coluna: 0},
                 {x: 140, y: -350, coluna: 1},
                 {x: 270, y: -550, coluna: 2}
-                ];
-                
-            function sortearColuna() {
-            return Math.floor(Math.random() * 3);
-            }
-
+            ];
+            let perdeu = false;
+            let venceu = false;
+            let iniciou = false;
+            let pontos = 0;
+            let vidas = 3;
+            let velocidade = 5;
+            
             const linha = 620;
             const meta = 100;
+
+            function sortearColuna() {
+                return Math.floor(Math.random() * 3);
+            }
+
+            function desenhar() {
+                ctx.fillStyle = "#211333";
+                ctx.fillRect(0, 0, 400, 750);
+                
+                //coluunas
+                ctx.strokeStyle = "#9b70c9";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(135, 0);
+                ctx.lineTo(135, 750);
+                ctx.moveTo(265, 0);
+                ctx.lineTo(265, 750);
+                ctx.stroke();
+
+                // linha rosa
+                ctx.strokeStyle = "#ff75d8";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(0, linha);
+                ctx.lineTo(400, linha);
+                ctx.stroke();
+
+                // teclas
+                teclas.forEach(t => {
+                    ctx.fillStyle = "#a66be8";
+                    ctx.fillRect(t.x, t.y, 120, 180);
+
+                    ctx.strokeStyle = "#f3c8ff";
+                    ctx.strokeRect(t.x, t.y, 120, 180);
+
+                    if (iniciou && !perdeu && !venceu) {
+                        t.y += velocidade;
+                    }
+                });
+
+
+                 // mstrar as vidas
+                if (iniciou) {
+                    ctx.fillStyle = "white";
+                    ctx.font = "bold 22px Arial";
+                    ctx.textAlign = "center";
+                    ctx.fillText("VIDAS: " + "♥ ".repeat(vidas), 200, 40);
+                }
+
+                 
+                // v se alguma tecla passou toda da linha
+                if (iniciou) {
+                    teclas.forEach(t => {
+                        if (t.y > linha) {
+                            vidas--;
+
+                        // tecla volta p o topo em outra coluna
+                        t.y = -180;
+                        t.coluna = sortearColuna();
+                        t.x = 10 + t.coluna * 130;
+
+                        if (vidas <= 0) {
+                            perdeu = true;
+                            iniciou = false;
+                        }
+                        }
+                    });
+                }
+
+                // tela inicial
+                if (!iniciou && !perdeu && !venceu) {
+                    ctx.fillStyle = "white";
+                    ctx.font = "bold 35px Arial";
+                    ctx.textAlign = "center";
+                    ctx.fillText("MAGIC IF", 200, 330);
+
+                    ctx.font = "18px Arial";
+                    ctx.fillText("Aperte ENTER para começar", 200, 380);
+                }
+
+                // Tela final
+                if (perdeu || venceu) {
+                    ctx.fillStyle = "white";
+                    ctx.font = "bold 35px Arial";
+                    ctx.textAlign = "center";
+
+                    if (venceu) {
+                        ctx.fillText("VOCE VENCEU!", 200, 350);
+                        ctx.font = "18px Arial";
+                        ctx.fillText("Parabens! Voce fez " + pontos + " pontos!", 200, 390);
+                    } else {
+                        ctx.fillText("FIM DE JOGO!", 200, 350);
+                        ctx.font = "18px Arial";
+                        ctx.fillText("Pontos: " + pontos, 200, 390);
+                        ctx.fillText("Voce ficou sem vidas!", 200, 420);
+                    }
+
+                    ctx.fillText("ENTER para jogar novamente", 200, 460);
+                }
+
+                requestAnimationFrame(desenhar);
+            }
+
+            let teclasRecentes = [];
+            let temporizadorTeclas;
 
             document.addEventListener("keydown", function(event) {
                 if (["ArrowLeft", "ArrowDown", "ArrowRight", "Enter"].includes(event.key)) {
@@ -58,6 +183,9 @@
                 }
 
                 if (event.repeat) return;
+
+                //AQUI
+
                 });
 
         </script>
