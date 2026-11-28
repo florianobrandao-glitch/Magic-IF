@@ -112,7 +112,7 @@
                 });
 
 
-                 // mstrar as vidas
+                 // mostrar as vidas
                 if (iniciou) {
                     ctx.fillStyle = "white";
                     ctx.font = "bold 22px Arial";
@@ -184,9 +184,80 @@
 
                 if (event.repeat) return;
 
-                //AQUI
+                if (event.key === "Enter") {
+        if (!iniciou) {
+            perdeu = false;
+            venceu = false;
+            iniciou = true;
+            pontos = 0;
+            vidas = 3;
+            velocidade = 5;
 
-                });
+            teclas = [
+                {x: 10, y: -150, coluna: 0},
+                {x: 140, y: -350, coluna: 1},
+                {x: 270, y: -550, coluna: 2}
+            ];
+
+            teclasRecentes = [];
+            clearTimeout(temporizadorTeclas);
+            document.getElementById("pontos").textContent = pontos;
+        }
+        return;
+    }
+
+    if (!iniciou || perdeu || venceu) return;
+
+    let coluna;
+
+    if (event.key === "ArrowLeft") coluna = 0;
+    else if (event.key === "ArrowDown") coluna = 1;
+    else if (event.key === "ArrowRight") coluna = 2;
+    else return;
+
+    if (!teclasRecentes.includes(coluna)) {
+        teclasRecentes.push(coluna);
+    }
+
+    clearTimeout(temporizadorTeclas);
+
+    temporizadorTeclas = setTimeout(function() {
+        if (teclasRecentes.length === 1) {
+            let colunaApertada = teclasRecentes[0];
+
+            let indice = teclas.findIndex(t =>
+                t.coluna === colunaApertada &&
+                t.y + 180 >= linha &&
+                t.y <= linha
+            );
+
+            if (indice !== -1) {
+                teclas[indice].y = -180;
+                teclas[indice].coluna = sortearColuna();
+                teclas[indice].x = 10 + teclas[indice].coluna * 130;
+
+                pontos++;
+
+                document.getElementById("pontos").textContent = pontos;
+
+                if (pontos % 10 === 0) {
+                    velocidade += 1;
+                }
+
+                if (pontos >= meta) {
+                    venceu = true;
+                    iniciou = false;
+                }
+            }
+        }
+
+        teclasRecentes = [];
+    }, 80);
+});
+
+desenhar();
+
+                
 
         </script>
 </body>
